@@ -12,11 +12,11 @@ export default function Home() {
       <section className="mt-10">
         <div className="space-y-5 text-foreground">
           <p>
-            I am a Faculty Assistant at{" "}
+            I am a first-year graduate student and Faculty Assistant at{" "}
             <a href="https://acity.edu.gh/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-1 decoration-stone-300 hover:decoration-stone-600">
               Academic City University
             </a>
-            , with research interests in NeuroAI, specifically neural decoding, bio-inspired architectures, and computational models of intelligence. I’m interested in what computational models actually reveal about how the brain works, and what neuroscience might change about how we design learning systems, not just inspire them.
+            , with research interests in NeuroAI, particularly neural decoding, bio-inspired architectures, and computational models of intelligence. I’m interested in what computational models actually reveal about how the brain works, and what neuroscience might change about how we design learning systems, not just inspire them.
           </p>
 
           <p>

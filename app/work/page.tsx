@@ -45,7 +45,7 @@ function PortfolioItem({ item }: { item: PostMetadata }) {
           href={item.document}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-4 decoration-1 decoration-stone-300 hover:decoration-stone-600 font-medium text-[15px]"
+          className="underline underline-offset-4 decoration-1 decoration-stone-300 hover:decoration-stone-600 font-medium"
         >
           {item.title}
         </a>
