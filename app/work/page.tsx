@@ -9,66 +9,95 @@ export const metadata = {
 
 const AUTHOR_NAME = "Kelvin Yelyen"
 
+function formatAuthorName(name: string): string {
+  const trimmed = name.trim()
+  if (!trimmed) return ""
+  if (/^[A-Z]{1,3}\s+[A-Za-z]/.test(trimmed) || trimmed.startsWith("The ")) {
+    return trimmed
+  }
+  const parts = trimmed.split(/\s+/)
+  if (parts.length <= 1) return trimmed
+
+  let suffix = ""
+  if (/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(parts[parts.length - 1])) {
+    suffix = ` ${parts.pop()}`
+  }
+
+  const lastName = parts[parts.length - 1]
+  const firstParts = parts.slice(0, -1)
+  const initials = firstParts
+    .map(p => {
+      if (p.includes("-")) {
+        return p.split("-").map(sub => sub[0]?.toUpperCase()).join("")
+      }
+      return p[0]?.toUpperCase()
+    })
+    .join("")
+
+  return `${initials} ${lastName}${suffix}`
+}
+
+function formatAuthors(authorsText: string): string {
+  return authorsText
+    .split(",")
+    .map(a => formatAuthorName(a))
+    .filter(Boolean)
+    .join(", ")
+}
+
 function highlightAuthor(text: string) {
-  const parts = text.split(new RegExp(`(${AUTHOR_NAME})`, "gi"))
+  const parts = text.split(new RegExp(`(Kelvin Yelyen|K\\s+Yelyen)`, "gi"))
   return parts.map((part, i) =>
-    part.toLowerCase() === AUTHOR_NAME.toLowerCase()
-      ? <span key={i} className="text-stone-700 dark:text-stone-700 font-semibold">{part}</span>
+    /^(Kelvin Yelyen|K\s+Yelyen)$/i.test(part)
+      ? <span key={i} className="font-semibold text-foreground">{part}</span>
       : part
   )
 }
 
-function getTruncatedAuthors(text: string) {
-  const authors = text.split(",").map(a => a.trim());
-  if (authors.length <= 3) return text;
-
-  const myIndex = authors.findIndex(a => a.toLowerCase().includes(AUTHOR_NAME.toLowerCase()));
-
-  if (myIndex === -1) return `${authors[0]} et\u00A0al.`;
-  if (myIndex === 0) return `${authors[0]} et\u00A0al.`;
-
-  if (myIndex === 1) {
-    return `${authors[0]}, ${authors[1]}, et\u00A0al.`;
-  }
-
-  const isLast = myIndex === authors.length - 1;
-  return `${authors[0]}, ..., ${authors[myIndex]}${isLast ? '' : ', et\u00A0al.'}`;
-}
-
 export const dynamic = "force-static"
 
-function PortfolioItem({ item }: { item: PostMetadata }) {
+function CitationItem({ item }: { item: PostMetadata }) {
+  const link = item.document || item.website
+  const hasTrailingPunctuation = (str: string) => /[.!?]$/.test(str.trim())
+
   return (
-    <li className="space-y-1">
-      <div>
+    <li className="leading-relaxed">
+      {link ? (
         <a
-          href={item.document}
+          href={link}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-4 decoration-1 decoration-stone-300 hover:decoration-stone-600 font-medium"
+          className="underline underline-offset-4 decoration-1 decoration-stone-300 hover:decoration-stone-600 font-medium text-foreground"
         >
           {item.title}
         </a>
-        <div className="mt-0.5 leading-snug">
-          {item.authors && (
-            <span className="text-stone-700 text-[14px]">
-              <span className="sm:hidden">{highlightAuthor(getTruncatedAuthors(item.authors))}</span>
-              <span className="hidden sm:inline">{highlightAuthor(item.authors)}</span>
-              <span className="mx-1.5 text-stone-700">&bull;</span>
-            </span>
-          )}
-          {item.affiliation && (
-            <span className="text-[14px] font-medium tracking-wide text-stone-700">
+      ) : (
+        <span className="font-medium text-foreground">{item.title}</span>
+      )}
+      {!hasTrailingPunctuation(item.title) && "."}
+      {" "}
+
+      <span className="text-stone-600 text-[14px]">
+        {item.authors && (
+          <>
+            <span>{highlightAuthor(formatAuthors(item.authors))}</span>
+            {item.date && <span> ({item.date}).</span>}
+          </>
+        )}
+        {!item.authors && item.date && <span> ({item.date}).</span>}
+
+        {/* {item.affiliation && (
+          <>
+            {" "}
+            <span className="text-stone-700">
               {item.affiliation}
             </span>
-          )}
-        </div>
-        {item.summary && (
-          <p className="mt-2 text-stone-700 text-[14px] leading-relaxed max-w-2xl">
-            {item.summary}
-          </p>
-        )}
-      </div>
+            {!hasTrailingPunctuation(item.affiliation) && "."}
+          </>
+        )} */}
+
+        {item.summary && <span> {item.summary}</span>}
+      </span>
     </li>
   )
 }
@@ -135,7 +164,7 @@ export default function WorkPage() {
           <h2 className="text-[25px] font-semibold mb-3">Research</h2>
           <ul className="space-y-4">
             {research.map(({ slug, metadata }) => (
-              <PortfolioItem key={slug} item={metadata} />
+              <CitationItem key={slug} item={metadata} />
             ))}
           </ul>
         </section>
@@ -144,7 +173,7 @@ export default function WorkPage() {
           <h2 className="text-[25px] font-semibold mb-3">Projects</h2>
           <ul className="space-y-4">
             {projects.map(({ slug, metadata }) => (
-              <PortfolioItem key={slug} item={metadata} />
+              <CitationItem key={slug} item={metadata} />
             ))}
           </ul>
         </section>
