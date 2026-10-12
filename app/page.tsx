@@ -57,7 +57,6 @@ export default function Home() {
         <a href="https://github.com/kelvinyelyen" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className={socialLink}>GitHub</a>
         <a href="https://x.com/kelvinyelyen" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile" className={socialLink}>X</a>
         <a href="https://www.linkedin.com/in/kelvinyelyen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className={socialLink}>LinkedIn</a>
-        <Link href="/reading" aria-label="Reading page" className={socialLink}>Reading</Link>
         <a href="https://drive.google.com/drive/folders/1vSpuEMBHVt9m0rQqy02TLqi4-AqmBRk9?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Curriculum Vitae" className={socialLink}>CV</a>
         <a href="mailto:kelvinyelyen@gmail.com" aria-label="Send email to Kelvin Yelyen" className={socialLink}>kelvinyelyen [at] gmail [dot] com</a>
       </section>

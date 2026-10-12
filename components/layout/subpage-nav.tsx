@@ -7,6 +7,7 @@ const routes = [
     { href: "/", label: "kelvinyelyen" },
     { href: "/work", label: "work" },
     { href: "/notes", label: "notes" },
+    { href: "/reading", label: "reading" },
 ]
 
 export function SubpageNav() {
